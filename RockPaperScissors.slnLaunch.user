@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "RockPaperScissorsApplication\\RockPaperScissorsApplication.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "RockPaperScissorsPresentation\\RockPaperScissorsPresentation.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="RockPaperScissorsPresentation/RockPaperScissorsPresentation.csproj" />
+  <Project Path="RockPaperScissorsApplication.Tests/RockPaperScissorsApplication.Tests.csproj" Id="10b0cf51-763f-4f49-b6e5-764a0b399d07" />
+  <Project Path="RockPaperScissorsApplication/RockPaperScissorsApplication.csproj" />
+</Solution>

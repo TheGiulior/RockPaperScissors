@@ -1,0 +1,6 @@
+@RockPaperScissorsApplication_HostAddress = http://localhost:5189
+
+GET {{RockPaperScissorsApplication_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,22 @@
+# ASP.NET
+wwwroot/lib/
+
+# Entity Framework generated SQLite files
+*.db-shm
+*.db-wal
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Publish output
+publish/
+
+# Coverage/Test Results
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Generated files
+Generated/

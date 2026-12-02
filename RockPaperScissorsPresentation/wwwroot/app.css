@@ -1,0 +1,420 @@
+.cabinet {
+    --cobalt: #2a3bd6;
+    --cobalt-deep: #1a2490;
+    --ink: #12163f;
+    --sun: #ffc933;
+    --coral: #ff5a4e;
+    --mint: #2ee6a6;
+    --paper: #ffffff;
+    max-width: 640px;
+    margin: 1.5rem auto;
+    padding: 1.75rem 1.5rem 2rem;
+    background: var(--cobalt);
+    color: var(--paper);
+    border-radius: 28px;
+    box-shadow: 0 10px 0 var(--cobalt-deep), 0 24px 40px rgba(18, 22, 63, .35);
+    font-family: "Nunito", system-ui, sans-serif;
+    font-weight: 600;
+}
+
+/* ---------- Title ---------- */
+.title-bar {
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+
+    .title-bar h1 {
+        margin: 0;
+        font-family: "Bungee", "Impact", sans-serif;
+        font-weight: 400;
+        font-size: clamp(1.6rem, 6vw, 2.4rem);
+        line-height: 1.05;
+        letter-spacing: .02em;
+        text-shadow: 0 4px 0 var(--cobalt-deep);
+    }
+
+    .title-bar p {
+        margin: .5rem 0 0;
+        opacity: .8;
+    }
+
+/* ---------- Scoreboard ---------- */
+.scoreboard {
+    display: grid;
+    grid-template-columns: 1fr .8fr 1fr;
+    gap: .75rem;
+}
+
+.score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: .55rem .5rem .4rem;
+    border-radius: 16px;
+    background: var(--ink);
+}
+
+.score-name {
+    font-size: .85rem;
+    opacity: .85;
+}
+
+.score-num {
+    font-family: "Bungee", "Impact", sans-serif;
+    font-size: 2rem;
+    line-height: 1.1;
+}
+
+.score-you .score-num {
+    color: var(--sun);
+}
+
+.score-cpu .score-num {
+    color: var(--coral);
+}
+
+.score-draw .score-num {
+    color: #c9cdf5;
+}
+
+.streak-row {
+    min-height: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: .5rem 0;
+}
+
+.streak {
+    padding: .2rem .8rem;
+    border-radius: 999px;
+    background: var(--sun);
+    color: var(--ink);
+    font-weight: 800;
+    animation: pop .35s ease-out;
+}
+
+/* ---------- Arena ---------- */
+.arena {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: .5rem;
+    padding: 1.25rem .75rem;
+    border-radius: 20px;
+    background: var(--cobalt-deep);
+}
+
+.versus {
+    font-family: "Bungee", "Impact", sans-serif;
+    font-size: 1.2rem;
+    opacity: .7;
+}
+
+.fighter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    padding: 1rem .5rem;
+    border-radius: 18px;
+    border: 4px solid transparent;
+    transition: opacity .25s, transform .25s, border-color .25s;
+}
+
+.fighter-you {
+    background: color-mix(in srgb, var(--sun) 22%, transparent);
+}
+
+.fighter-cpu {
+    background: color-mix(in srgb, var(--coral) 22%, transparent);
+}
+
+.fighter-label {
+    font-weight: 800;
+}
+
+.hand {
+    font-size: clamp(3.5rem, 16vw, 5.5rem);
+    line-height: 1;
+    user-select: none;
+}
+
+.fighter.is-winner {
+    border-color: var(--mint);
+    transform: scale(1.06);
+}
+
+    .fighter.is-winner .hand {
+        animation: reveal .45s cubic-bezier(.2, 1.6, .4, 1);
+    }
+
+.fighter.is-loser {
+    opacity: .45;
+    transform: scale(.95);
+}
+
+.fighter.is-draw .hand {
+    animation: reveal .45s cubic-bezier(.2, 1.6, .4, 1);
+}
+
+/* The countdown shake: the player's hand pounds down, the computer's is offset. */
+.arena.is-playing .fighter-you .hand {
+    animation: pound .55s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+.arena.is-playing .fighter-cpu .hand {
+    animation: pound .55s ease-in-out infinite .1s;
+    transform-origin: bottom center;
+}
+
+/* ---------- Result banner ---------- */
+.banner-row {
+    min-height: 3.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem 0;
+}
+
+.banner {
+    padding: .5rem 1.5rem;
+    border-radius: 14px;
+    font-family: "Bungee", "Impact", sans-serif;
+    font-size: 1.35rem;
+    text-align: center;
+}
+
+.banner-wait {
+    font-family: "Nunito", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    opacity: .85;
+}
+
+.banner-error {
+    background: var(--ink);
+    color: var(--coral);
+    font-family: "Nunito", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.banner.result-win {
+    background: var(--mint);
+    color: var(--ink);
+    animation: pop .4s ease-out;
+}
+
+.banner.result-loss {
+    background: var(--coral);
+    color: var(--ink);
+    animation: pop .4s ease-out;
+}
+
+.banner.result-draw {
+    background: #c9cdf5;
+    color: var(--ink);
+    animation: pop .4s ease-out;
+}
+
+/* ---------- Move buttons ---------- */
+.controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .75rem;
+}
+
+.move-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .15rem;
+    padding: .9rem .25rem .7rem;
+    border: 0;
+    border-radius: 18px;
+    background: var(--sun);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 0 #c9951a;
+    transition: transform .08s, box-shadow .08s, filter .15s;
+}
+
+    .move-btn .emoji {
+        font-size: clamp(2rem, 9vw, 2.8rem);
+        line-height: 1.1;
+    }
+
+    .move-btn:hover:not(:disabled) {
+        filter: brightness(1.06);
+    }
+
+    .move-btn:active:not(:disabled) {
+        transform: translateY(5px);
+        box-shadow: 0 2px 0 #c9951a;
+    }
+
+    .move-btn:focus-visible,
+    .reset-btn:focus-visible {
+        outline: 4px solid var(--paper);
+        outline-offset: 3px;
+    }
+
+    .move-btn:disabled {
+        cursor: not-allowed;
+        filter: grayscale(.6) brightness(.85);
+        transform: translateY(4px);
+        box-shadow: 0 3px 0 #8a7a45;
+    }
+
+/* ---------- History ---------- */
+.history {
+    margin-top: 1.75rem;
+}
+
+.history-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .6rem;
+}
+
+    .history-head h2 {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 800;
+    }
+
+.reset-btn {
+    padding: .2rem .7rem;
+    border: 2px solid rgba(255, 255, 255, .5);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+}
+
+    .reset-btn:hover {
+        background: rgba(255, 255, 255, .12);
+    }
+
+.empty-state {
+    margin: 0;
+    opacity: .75;
+}
+
+.round-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .4rem;
+}
+
+.round {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .4rem .9rem;
+    border-radius: 12px;
+    background: var(--ink);
+    border-left: 6px solid transparent;
+}
+
+    .round.result-win {
+        border-left-color: var(--mint);
+    }
+
+    .round.result-loss {
+        border-left-color: var(--coral);
+    }
+
+    .round.result-draw {
+        border-left-color: #c9cdf5;
+    }
+
+.round-moves {
+    font-size: 1.3rem;
+}
+
+.round-vs {
+    margin: 0 .5rem;
+    font-size: .85rem;
+    opacity: .6;
+}
+
+.round-result {
+    font-weight: 800;
+}
+
+.round.result-win .round-result {
+    color: var(--mint);
+}
+
+.round.result-loss .round-result {
+    color: var(--coral);
+}
+
+.round.result-draw .round-result {
+    color: #c9cdf5;
+}
+
+/* ---------- Animations ---------- */
+@keyframes pound {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(-8deg);
+    }
+}
+
+@keyframes reveal {
+    from {
+        transform: scale(.4) rotate(-20deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pop {
+    from {
+        transform: scale(.7);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arena.is-playing .hand,
+    .fighter .hand,
+    .banner,
+    .streak {
+        animation: none !important;
+    }
+
+    .fighter, .move-btn {
+        transition: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .cabinet {
+        padding: 1.25rem 1rem 1.5rem;
+        border-radius: 22px;
+    }
+}

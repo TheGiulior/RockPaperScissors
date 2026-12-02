@@ -1,0 +1,251 @@
+﻿@page "/"
+@using RockPaperScissorsPresentation.Model
+@rendermode InteractiveServer
+
+@inject HttpClient Http
+
+<div class="cabinet">
+
+    <header class="title-bar">
+        <h1>Rock Paper Scissors</h1>
+        <p>First to bore of it loses. Pick a move.</p>
+    </header>
+
+    @* ---------- Scoreboard ---------- *@
+    <section class="scoreboard" aria-label="Score for this session">
+        <div class="score score-you">
+            <span class="score-name">You</span>
+            <span class="score-num">@wins</span>
+        </div>
+        <div class="score score-draw">
+            <span class="score-name">Draws</span>
+            <span class="score-num">@draws</span>
+        </div>
+        <div class="score score-cpu">
+            <span class="score-name">Computer</span>
+            <span class="score-num">@losses</span>
+        </div>
+    </section>
+
+    <div class="streak-row" aria-live="polite">
+        @if (streak >= 2)
+        {
+            <span class="streak">🔥 @streak wins in a row</span>
+        }
+    </div>
+
+    @* ---------- Arena ---------- *@
+    <section class="arena @(isPlaying ? "is-playing" : "")" aria-live="polite">
+
+        <div class="fighter fighter-you @FighterClass(true)">
+            <div class="fighter-label">You</div>
+            <div class="hand">@PlayerHand()</div>
+        </div>
+
+        <div class="versus">VS</div>
+
+        <div class="fighter fighter-cpu @FighterClass(false)">
+            <div class="fighter-label">Computer</div>
+            <div class="hand">@ComputerHand()</div>
+        </div>
+
+    </section>
+
+    <div class="banner-row" aria-live="polite">
+        @if (isPlaying)
+        {
+            <div class="banner banner-wait">Rock… paper… scissors…</div>
+        }
+        else if (error is not null)
+        {
+            <div class="banner banner-error">@error</div>
+        }
+        else if (latestResult is not null)
+        {
+            <div class="banner @GetResultClass(latestResult.WinningResult)">
+                @BannerText(latestResult.WinningResult)
+            </div>
+        }
+        else
+        {
+            <div class="banner banner-wait">Choose a move to start.</div>
+        }
+    </div>
+
+    @* ---------- Controls ---------- *@
+    <section class="controls" aria-label="Choose your move">
+
+        <button class="move-btn" disabled="@isPlaying" @onclick='() => PlayGame("Rock")'>
+            <span class="emoji">🪨</span>
+            <span class="move-name">Rock</span>
+        </button>
+
+        <button class="move-btn" disabled="@isPlaying" @onclick='() => PlayGame("Paper")'>
+            <span class="emoji">📄</span>
+            <span class="move-name">Paper</span>
+        </button>
+
+        <button class="move-btn" disabled="@isPlaying" @onclick='() => PlayGame("Scissors")'>
+            <span class="emoji">✂️</span>
+            <span class="move-name">Scissors</span>
+        </button>
+
+    </section>
+
+    @* ---------- History ---------- *@
+    <section class="history">
+
+        <div class="history-head">
+            <h2>Recent rounds</h2>
+            @if (wins + draws + losses > 0)
+            {
+                <button class="reset-btn" @onclick="ResetScore">Reset score</button>
+            }
+        </div>
+
+        @if (history.Count == 0)
+        {
+            <p class="empty-state">No rounds yet. Your results will show up here.</p>
+        }
+        else
+        {
+            <ul class="round-list">
+                @foreach (var game in history.OrderByDescending(g => g.TimePlayed).Take(8))
+                {
+                    <li class="round @GetResultClass(game.WinningResult)"
+                        title="@game.TimePlayed.ToLocalTime()">
+                        <span class="round-moves">
+                            @MoveEmoji(game.PlayerMove)
+                            <span class="round-vs">vs</span>
+                            @MoveEmoji(game.ComputerMove)
+                        </span>
+                        <span class="round-result">@game.WinningResult</span>
+                    </li>
+                }
+            </ul>
+        }
+
+    </section>
+
+</div>
+
+@code {
+
+    private RoundResult? latestResult;
+    private List<RoundResult> history = new();
+
+    private bool isPlaying;
+    private string? error;
+
+    // Score for this browser session only (the API history is all-time).
+    private int wins, draws, losses, streak;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadHistory();
+    }
+
+    private async Task PlayGame(string move)
+    {
+        if (isPlaying) return;
+
+        isPlaying = true;
+        error = null;
+        latestResult = null;
+
+        try
+        {
+            // Hold the "shake" for a beat so the round has some suspense,
+            // while the request runs in parallel.
+            var suspense = Task.Delay(1100);
+            var request = Http.PostAsJsonAsync("api/Game/play", new { playerMove = move });
+
+            var response = await request;
+            await suspense;
+
+            if (response.IsSuccessStatusCode)
+            {
+                latestResult = await response.Content.ReadFromJsonAsync<RoundResult>();
+                if (latestResult is not null) UpdateScore(latestResult.WinningResult);
+                await LoadHistory();
+            }
+            else
+            {
+                error = "The game server didn't answer. Try that move again.";
+            }
+        }
+        catch (HttpRequestException)
+        {
+            error = "Can't reach the game server. Try that move again.";
+        }
+        finally
+        {
+            isPlaying = false;
+        }
+    }
+
+    private async Task LoadHistory()
+    {
+        history = await Http.GetFromJsonAsync<List<RoundResult>>("api/Game") ?? new();
+    }
+
+    private void UpdateScore(string result)
+    {
+        switch (result)
+        {
+            case "Win": wins++; streak++; break;
+            case "Loss": losses++; streak = 0; break;
+            case "Draw": draws++; break;
+        }
+    }
+
+    private void ResetScore()
+    {
+        wins = draws = losses = streak = 0;
+        latestResult = null;
+        error = null;
+    }
+
+    // ---------- Presentation helpers ----------
+
+    private string PlayerHand() =>
+        isPlaying ? "✊" : latestResult is null ? "❔" : MoveEmoji(latestResult.PlayerMove);
+
+    private string ComputerHand() =>
+        isPlaying ? "✊" : latestResult is null ? "❔" : MoveEmoji(latestResult.ComputerMove);
+
+    private string FighterClass(bool isPlayer)
+    {
+        if (isPlaying || latestResult is null) return "";
+        return (latestResult.WinningResult, isPlayer) switch
+        {
+            ("Win", true) or ("Loss", false) => "is-winner",
+            ("Loss", true) or ("Win", false) => "is-loser",
+            _ => "is-draw"
+        };
+    }
+
+    private static string MoveEmoji(string move) => move switch
+    {
+        "Rock" => "🪨",
+        "Paper" => "📄",
+        "Scissors" => "✂️",
+        _ => "❔"
+    };
+
+    private static string BannerText(string result) => result switch
+    {
+        "Win" => "You win!",
+        "Loss" => "Computer wins",
+        "Draw" => "It's a draw",
+        _ => ""
+    };
+
+    private static string GetResultClass(string result) => result switch
+    {
+        "Win" => "result-win",
+        "Loss" => "result-loss",
+        "Draw" => "result-draw",
+        _ => ""
+    };
+}
