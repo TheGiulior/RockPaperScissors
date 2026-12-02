@@ -51,11 +51,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\GIRONDON\\source\\repos\\RockPaperScissors\\RockPaperScissorsPresentation\\RockPaperScissorsPresentation.csproj",
+      "projectUniqueName": "D:\\RockPaperScissors\\RockPaperScissorsPresentation\\RockPaperScissorsPresentation.csproj",
       "projectName": "RockPaperScissorsPresentation",
-      "projectPath": "C:\\Users\\GIRONDON\\source\\repos\\RockPaperScissors\\RockPaperScissorsPresentation\\RockPaperScissorsPresentation.csproj",
+      "projectPath": "D:\\RockPaperScissors\\RockPaperScissorsPresentation\\RockPaperScissorsPresentation.csproj",
       "packagesPath": "C:\\Users\\GIRONDON\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\GIRONDON\\source\\repos\\RockPaperScissors\\RockPaperScissorsPresentation\\obj\\",
+      "outputPath": "D:\\RockPaperScissors\\RockPaperScissorsPresentation\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

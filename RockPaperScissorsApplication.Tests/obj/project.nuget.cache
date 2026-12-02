@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "f7KOOjYHyFE=",
+  "dgSpecHash": "+nsKx+DmvHg=",
   "success": true,
-  "projectFilePath": "C:\\Users\\GIRONDON\\source\\repos\\RockPaperScissors\\RockPaperScissorsApplication.Tests\\RockPaperScissorsApplication.Tests.csproj",
+  "projectFilePath": "D:\\RockPaperScissors\\RockPaperScissorsApplication.Tests\\RockPaperScissorsApplication.Tests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\GIRONDON\\.nuget\\packages\\coverlet.collector\\6.0.4\\coverlet.collector.6.0.4.nupkg.sha512",
     "C:\\Users\\GIRONDON\\.nuget\\packages\\microsoft.codecoverage\\17.14.1\\microsoft.codecoverage.17.14.1.nupkg.sha512",

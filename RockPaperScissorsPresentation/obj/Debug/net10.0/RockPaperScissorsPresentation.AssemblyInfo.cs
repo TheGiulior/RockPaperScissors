@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RockPaperScissorsPresentation")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ca72ba24141698252ed8e63c834ab1b7150dd3d2")]
 [assembly: System.Reflection.AssemblyProductAttribute("RockPaperScissorsPresentation")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RockPaperScissorsPresentation")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
